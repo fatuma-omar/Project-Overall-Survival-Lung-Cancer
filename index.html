@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test HTML Page</title>
+  <meta name="description" content="A simple all-in-one HTML test page for quick sanity checks." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2b;
+      --text: #e7eef8;
+      --muted: #a9b6cc;
+      --accent: #6aa9ff;
+      --success: #70e1a1;
+      --warning: #ffdb6a;
+      --danger: #ff7a7a;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 10% -10%, #1a2a48 0%, transparent 60%),
+                  radial-gradient(1200px 700px at 110% 10%, #152036 0%, transparent 60%),
+                  var(--bg);
+    }
+    a { color: var(--accent); }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .brand { font-weight: 700; letter-spacing: .4px; }
+    .badge { 
+      display:inline-block; padding: 6px 10px; border-radius: 999px; 
+      background: linear-gradient(135deg, #2a3d62, #1c2a45); color: var(--muted);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre { background: #0e1628; padding: 12px; border-radius: 10px; overflow:auto; border:1px solid rgba(255,255,255,.06); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .btn {
+      display: inline-flex; gap: 8px; align-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, #1a2a48, #15243c);
+      color: var(--text);
+      padding: 10px 14px; border-radius: 10px; cursor: pointer;
+      transition: transform .06s ease, box-shadow .2s ease; user-select: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { border-color: rgba(106,169,255,.7); box-shadow: 0 0 0 0 rgba(106,169,255,0); }
+    .btn.success { border-color: rgba(112,225,161,.6); }
+    .btn.warn { border-color: rgba(255,219,106,.6); }
+
+    .row { display:flex; flex-wrap: wrap; gap:10px; align-items:center; }
+    input, select, textarea {
+      width: 100%;
+      background: #0f1a2d;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+    }
+    label { display:block; margin: 10px 0 6px; color: var(--muted); }
+
+    .footer { margin-top: 30px; color: var(--muted); font-size: .95rem; }
+    .pill { padding: 3px 8px; border:1px solid rgba(255,255,255,.12); border-radius:999px; }
+
+    /* Modal */
+    dialog { 
+      border: none; border-radius: 14px; padding: 0; background: transparent; 
+    }
+    .modal { background: #0f1a2a; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 20px; width:min(560px, 95vw); }
+    .modal header { grid-template-columns: 1fr auto; margin:0 0 12px; }
+
+    /* Accessibility helpers */
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badge" aria-hidden="true">Test HTML</div>
+        <h1 class="brand">All-in-One HTML Sanity Page</h1>
+        <p class="muted">A quick page to verify typography, forms, tables, buttons, media, and JavaScript wiring.</p>
+      </div>
+      <div class="row" role="group" aria-label="Actions">
+        <button class="btn primary" id="openModalBtn" aria-haspopup="dialog" aria-controls="demoModal">Open Modal</button>
+        <button class="btn success" id="toastBtn">Show Toast</button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Components">
+      <article class="card">
+        <h3>Typography</h3>
+        <p>This is a paragraph with <strong>bold</strong>, <em>italic</em>, and <a href="#" onclick="event.preventDefault()">a link</a>. Here is some inline <code>code()</code>.</p>
+        <ul>
+          <li>Unordered list item</li>
+          <li>Another item</li>
+        </ul>
+        <ol>
+          <li>First</li>
+          <li>Second</li>
+        </ol>
+        <pre><code>function hello(name){
+  return `Hello, ${name}!`;
+}</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>Form elements</h3>
+        <form id="demoForm">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Ada Lovelace" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="ada@example.com" />
+
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option>Engineer</option>
+            <option>Designer</option>
+            <option>Manager</option>
+          </select>
+
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="A short description..."></textarea>
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" type="submit">Submit</button>
+            <button class="btn" type="reset">Reset</button>
+          </div>
+          <p id="formMsg" class="muted" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3>Table</h3>
+        <table role="table" aria-label="Sample data table">
+          <thead>
+            <tr><th>Task</th><th>Status</th><th>ETA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Design</td><td><span class="pill">In Progress</span></td><td>2d</td></tr>
+            <tr><td>Build</td><td><span class="pill" style="border-color: rgba(112,225,161,.6)">Done</span></td><td>—</td></tr>
+            <tr><td>QA</td><td><span class="pill" style="border-color: rgba(255,219,106,.6)">Pending</span></td><td>3d</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h3>Media</h3>
+        <img src="https://picsum.photos/600/300" alt="Random placeholder" style="width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.1)" />
+        <details style="margin-top:10px">
+          <summary>More info</summary>
+          <p class="muted">This uses a random placeholder image. Reload to change.</p>
+        </details>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h3>Keyboard + Live Demo</h3>
+      <p>Press <kbd>T</kbd> to toggle theme accents. Focus the button and press <kbd>Enter</kbd> to trigger actions.</p>
+      <div class="row">
+        <button class="btn warn" id="counterBtn" aria-pressed="false" aria-label="Increment counter">Clicked <span id="count">0</span> times</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built to test: layout, focus, contrast, forms, media, dialog, ke
